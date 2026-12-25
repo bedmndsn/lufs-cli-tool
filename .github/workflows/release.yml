@@ -22,6 +22,10 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install FFmpeg build dependencies (Intel)
+        if: matrix.os == 'macos-15-intel'
+        run: brew install nasm pkg-config
+
       - name: Build static binary
         run: cargo build --release --locked --features static-ffmpeg
 
