@@ -18,7 +18,9 @@ It decodes almost any media format using `ffmpeg-next`, calculates loudness metr
 
 ## Prerequisites
 
-You must have `ffmpeg` installed on your system for this tool to compile and run. On macOS, this can be installed via Homebrew:
+This tool can be used **without Homebrew**. The recommended route is the no-Homebrew install script below, which ships a prebuilt binary linked against a static FFmpeg.
+
+If you instead build it yourself with Cargo, you need a system `ffmpeg` (and `pkg-config`). On macOS that can be installed via Homebrew:
 
 ```bash
 brew install ffmpeg pkg-config
@@ -26,7 +28,28 @@ brew install ffmpeg pkg-config
 
 ## Installation
 
-Instead of running through Cargo every time, you can install the tool globally on your system. This allows you to use the short `lufs` command anywhere in your terminal.
+### No Homebrew (recommended)
+
+Install a prebuilt binary that links a static FFmpeg — no system `ffmpeg` required:
+
+```bash
+curl -fsSL https://github.com/bedmndsn/lufs-cli-tool/releases/latest/download/install.sh | bash
+```
+
+The script downloads the prebuilt tarball matching your platform from the latest
+GitHub Release, verifies its SHA-256, and installs the `lufs` binary into
+`~/.local/bin`. If that directory is not on your `PATH`, the script prints a hint
+for adding it to your shell profile.
+
+### From source (secondary)
+
+Prefer building from source? Install it directly from the git repository:
+
+```bash
+cargo install --git https://github.com/bedmndsn/lufs-cli-tool
+```
+
+Or build and run locally without installing:
 
 ```bash
 cargo install --path .

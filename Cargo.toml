@@ -2,6 +2,14 @@
 name = "lufs_cli_tool"
 version = "0.1.0"
 edition = "2024"
+description = "Fast LUFS loudness measurement from the command line. Measuring LUFS usually takes a real-time listen of the entire song in most DAWs; this gives an accurate reading in a fraction of the time."
+license = "MIT"
+repository = "https://github.com/bedmndsn/lufs-cli-tool"
+
+[features]
+# Build against a statically linked FFmpeg so the resulting binary needs no
+# Homebrew-installed FFmpeg libraries at run time.
+static-ffmpeg = ["ffmpeg-next/build", "ffmpeg-next/static"]
 
 [[bin]]
 name = "lufs"
