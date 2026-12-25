@@ -19,6 +19,11 @@ LUFS_RELEASE_BASE="${LUFS_RELEASE_BASE:-https://github.com/${REPO}/releases/late
 INSTALL_DIR="${LUFS_INSTALL_DIR:-$HOME/.local/bin}"
 
 OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+case "$OS" in
+  # uname -s returns "Darwin" on macOS; the release workflow names its
+  # artifacts with the conventional "macos" prefix (lufs-macos-<arch>.tar.gz).
+  darwin) OS="macos" ;;
+esac
 ARCH="$(uname -m)"
 case "$ARCH" in
   arm64|aarch64) ARCH="arm64" ;;
