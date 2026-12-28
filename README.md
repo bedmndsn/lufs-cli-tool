@@ -38,8 +38,13 @@ curl -fsSL https://github.com/bedmndsn/lufs-cli-tool/releases/latest/download/in
 
 The script downloads the prebuilt tarball matching your platform from the latest
 GitHub Release, verifies its SHA-256, and installs the `lufs` binary into
-`~/.local/bin`. If that directory is not on your `PATH`, the script prints a hint
-for adding it to your shell profile.
+`~/.local/bin`. It also adds that directory to your `PATH` in the correct
+profile for your shell (`.zshrc`, `.bash_profile` on macOS, `.bashrc` on Linux,
+or fish's `config.fish`), so no manual profile editing is needed. Because a
+piped installer cannot change the `PATH` of the Terminal window that launched
+it, the script ends by printing the one command to run once (sourcing your
+profile, or simply opening a new Terminal window), after which
+`lufs ~/path/to/file.wav` works by name. No sudo is required.
 
 ### From source (secondary)
 

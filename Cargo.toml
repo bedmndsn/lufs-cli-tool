@@ -1,6 +1,6 @@
 [package]
 name = "lufs_cli_tool"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Fast LUFS loudness measurement from the command line. Measuring LUFS usually takes a real-time listen of the entire song in most DAWs; this gives an accurate reading in a fraction of the time."
 license = "MIT"
